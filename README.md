@@ -25,14 +25,20 @@ Vite writes the production site to `docs/`. To publish an update, commit the sou
 - Edit contact details, skills, employers, project details and credential links in `src/data/portfolio.js`.
 - Edit the introduction and metrics in `src/pages/Home.jsx`, and the biography, education and awards in `src/pages/About.jsx`.
 - Replace `public/Ramakrishna_Karnati_Data_and_AI_Engineer.pdf` to update both résumé downloads. The optional manual Overleaf workflow also writes to this path. Check its Overleaf project before using it to replace the local PDF.
-- Edit the homepage technology diagram in `src/components/TechStack.jsx`. The product icons are local SVGs in `public/assets/logos/`. The social preview in `public/portfolio-preview.png` is a 1200 × 630 capture of the introduction and diagram.
-- The eight career highlights count up once as they enter the viewport. With reduced motion enabled, visitors see the final values immediately.
-- `src/components/BackgroundVisuals.jsx` draws the fixed data pipeline and neural network. The header button pauses both the background and the stack diagram. Visitors who prefer reduced motion get a still view by default.
+- Edit `columns` for the two desktop columns and `coreStack` for the mobile diagram in `src/components/TechStack.jsx`. Both use the same logo map. The social preview in `public/portfolio-preview.png` is a 1200 × 630 capture of the desktop introduction and stack.
+- The introduction and technology stack fade in once when first seen. The eight career highlights count up independently as they enter the viewport. With reduced motion enabled, visitors see the content and final values immediately.
+- `src/components/BackgroundVisuals.jsx` draws the fixed data pipeline and neural network. The header button pauses these animations and the mobile stack diagram. Visitors who prefer reduced motion get a still view by default.
 - Fonts and their licenses are in `public/fonts/`. The contact form uses the existing Formspree endpoint in `src/pages/Contact.jsx`.
 
-## Technology diagram credits
+## Technology icon credits
 
-The diagram documents the platforms used in my data and AI work. Azure Data Factory, Azure Databricks and Azure DevOps use [Microsoft Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/). The Fabric icon comes from [Microsoft Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons). The [Azure mark from Devicon](https://github.com/devicons/devicon/blob/master/icons/azure/azure-original.svg) is distributed with its [license](public/assets/logos/devicon-LICENSE.txt). Agentic AI uses the Lucide BrainCircuit symbol.
+The site serves its images from `public/assets/logos/` and bundles the remaining icons with the app.
+
+- Microsoft provides the [Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) and [Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons).
+- The Azure mark comes from [Devicon](https://github.com/devicons/devicon) under its [license](public/assets/logos/devicon-LICENSE.txt).
+- The Amazon EC2, RDS and ECS icons and the PostgreSQL and Redis logos come from the [SVG Logos collection](https://github.com/gilbarbara/logos).
+- The Spark SQL icon comes from the [Apache Spark website](https://github.com/apache/spark-website/blob/asf-site/images/sql-analytics-icon.svg) under the [Apache License](public/assets/logos/spark-LICENSE.txt).
+- Agentic AI uses the Lucide BrainCircuit symbol. Font Awesome and Simple Icons supply the remaining icons via React Icons.
 
 ## Before publishing
 

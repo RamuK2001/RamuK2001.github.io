@@ -30,7 +30,7 @@ export default function Home() {
     <section className="home" aria-labelledby="name">
       <div className="hero">
         <div className="wrap hero-inner">
-          <div className="intro">
+          <div className="intro" data-reveal-children>
             <p className="eyebrow">Data &amp; AI Engineer</p>
             <h1 id="name">Ramakrishna <span>Karnati.</span></h1>
             <p className="intro-text">

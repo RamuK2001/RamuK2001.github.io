@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import Navbar, { Brand } from "./components/Navbar";
 import BackgroundVisuals from "./components/BackgroundVisuals";
@@ -10,7 +10,7 @@ import Contact from "./pages/Contact";
 import { profile } from "./data/portfolio";
 
 function useScrollReveal() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!window.IntersectionObserver) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const observer = new IntersectionObserver(entries => {
@@ -19,6 +19,7 @@ function useScrollReveal() {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
+        target.classList.remove("reveal-pending");
         if (motion.matches || target.matches(":focus-within")) continue;
         target.style.setProperty("--reveal-delay", delay + "ms");
         target.classList.add("reveal-in");
@@ -26,15 +27,18 @@ function useScrollReveal() {
       }
     });
 
+    // Prepare the hero before paint. Start its entrance on the first visible frame.
     document.querySelectorAll("[data-reveal], [data-reveal-children] > *")
-      .forEach(element => observer.observe(element));
+      .forEach(element => {
+        if (!motion.matches && element.closest(".hero")) element.classList.add("reveal-pending");
+        observer.observe(element);
+      });
     return () => observer.disconnect();
   }, []);
 }
 
 export default function App() {
   const [light, setLight] = useState(() => document.documentElement.classList.contains("light"));
-  useScrollReveal();
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle("light", light);
@@ -51,6 +55,8 @@ export default function App() {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
   }, []);
+
+  useScrollReveal();
 
   return (
     <>
