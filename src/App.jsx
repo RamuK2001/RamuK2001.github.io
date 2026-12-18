@@ -1,38 +1,75 @@
-import React, { useLayoutEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import Home from './pages/Home';
-import About from './pages/About';
+import { useEffect, useLayoutEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
+import Navbar, { Brand } from "./components/Navbar";
+import BackgroundVisuals from "./components/BackgroundVisuals";
+import Home from "./pages/Home";
 import Experience from "./pages/Experience";
-import Contact from './pages/Contact';
-import Certifications from './pages/Certifications';
-import Navbar from './components/Navbar';
-import BackgroundVisuals from './components/BackgroundVisuals';
+import About, { Skills } from "./pages/About";
+import Certifications from "./pages/Certifications";
+import Contact from "./pages/Contact";
+import { profile } from "./data/portfolio";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+function useScrollReveal() {
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const observer = new IntersectionObserver(entries => {
+      // Stagger content entering together, without making fast scrollers wait.
+      let delay = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (motion.matches || target.matches(":focus-within")) continue;
+        target.style.setProperty("--reveal-delay", delay + "ms");
+        target.classList.add("reveal-in");
+        delay = Math.min(delay + 60, 180);
+      }
+    });
 
-  useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
-
-  return null;
+    document.querySelectorAll("[data-reveal], [data-reveal-children] > *")
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 }
 
 export default function App() {
+  const [light, setLight] = useState(() => document.documentElement.classList.contains("light"));
+  useScrollReveal();
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("light", light);
+    document.querySelector('meta[name="theme-color"]').content = light ? "#f6faff" : "#050c18";
+    try {
+      localStorage.setItem("theme", light ? "light" : "dark");
+    } catch {
+      // Themes also work when the browser blocks storage.
+    }
+  }, [light]);
+
+  // Keep existing GitHub Pages links such as #/experience working on a fresh load.
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="flex min-h-screen flex-col font-sans bg-gray-50 text-gray-800">
-        <BackgroundVisuals />
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/experience" element={<Experience />} />
-          <Route path="/certifications" element={<Certifications />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-      </div>
-    </Router>
+    <>
+      <a className="skip-link" href="#/">Skip to content</a>
+      <BackgroundVisuals />
+      <Navbar light={light} onThemeToggle={() => setLight(current => !current)} />
+      <main id="/" tabIndex={-1}>
+        <Home />
+        <Experience />
+        <Skills />
+        <Certifications />
+        <About />
+        <Contact />
+      </main>
+      <footer className="wrap footer">
+        <Brand />
+        <small>© {new Date().getFullYear()} {profile.name}</small>
+        <a href="#/">Back to top <ArrowUp size={16} /></a>
+      </footer>
+    </>
   );
 }

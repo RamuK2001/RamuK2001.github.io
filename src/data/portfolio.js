@@ -1,167 +1,159 @@
-export const profileMetrics = [
-  {
-    value: "4+",
-    label: "Years of Azure delivery",
-    icon: "briefcase",
-  },
-  {
-    value: "20+ TB",
-    label: "Data migrated to Azure",
-    icon: "database",
-  },
-  {
-    value: "85%",
-    label: "Faster environment setup",
-    icon: "zap",
-  },
-  {
-    value: "99%",
-    label: "Pipeline success rate",
-    icon: "activity",
-  },
-  {
-    value: "6",
-    label: "Cloud and data certifications",
-    icon: "award",
-  },
-];
+export const profile = {
+  name: "Ramakrishna Karnati",
+  location: "Hyderabad, India",
+  email: "ramukarnati2001@gmail.com",
+  phone: "+91 72070 00030",
+  github: "https://github.com/RamuK2001",
+  linkedin: "https://linkedin.com/in/ramakrishna-karnati-899066170",
+  resume: "/Ramakrishna_Karnati_Data_and_AI_Engineer.pdf",
+};
 
-export const achievements = [
+export const experienceData = [
   {
-    icon: "badge",
-    text: [
-      "Recognized by internal delivery heads for representing my current project as the primary presenter during an external audit by Microsoft, delivering an end-to-end walkthrough of architecture design, delivery processes, and documentation against the audit checklist, contributing to Infosys securing the ",
+    company: "Tiger Analytics",
+    role: "Data and AI Engineer",
+    duration: "Aug 2026 – Present",
+    summary: "I built and deployed an AI agent that uses the Model Context Protocol (MCP) to query business data. Users can ask questions in plain English and inspect the SQL behind each answer. Caching repeated lookups cut the median wait for a follow-up from 65 to 31 seconds.",
+    technologies: ["LangGraph", "MCP", "FastAPI", "Azure OpenAI", "Redis", "PostgreSQL", "AWS (EC2, RDS)", "Jenkins"],
+    projects: [
       {
-        label: "Data Warehouse Migration to Microsoft Azure specialization",
-        href: "https://partner.microsoft.com/en-us/partnership/specialization/data-warehouse-migration#tab-4",
+        title: "From a question to a verified answer",
+        points: [
+          "Connected the LangChain and LangGraph agent to governed data in Denodo and Databricks through MCP tools. FastAPI streams the response using server-sent events.",
+          "Added middleware for planning, tool logging, step limits and model retries. Removed duplicate tool descriptions so the model gets only the instructions relevant to each request.",
+          "Used an LLM as a judge to score how well each answer matches its SQL results. Arithmetic checks and row limits help catch unsupported figures before users see them.",
+        ],
       },
-      ".",
+      {
+        title: "Conversation memory and response time",
+        points: [
+          "Validated facts from conversations against a schema and stored them with rolling summaries in PostgreSQL and pgvector. A background worker batches writes under a Redis lock to reduce model calls.",
+          "Cached tool lists, lookup results and repeated queries in Redis. Median follow-up time fell 52%, the 90th percentile fell 55%, and each turn needed 60% fewer knowledge lookups.",
+          "Tracked input, output and cached tokens alongside timings for each step. The provider’s prompt cache served about 70% of input tokens.",
+        ],
+      },
+      {
+        title: "Load testing and reliability",
+        points: [
+          "Load tests on Amazon EC2 exposed uneven traffic across Uvicorn workers and a token quota bottleneck. The results informed a design that routes requests to the worker with the fewest active connections.",
+          "Implemented a Redis token bucket to limit Azure OpenAI requests and a bounded queue for background work. Released PostgreSQL connections while the model was running to avoid exhausting the pool.",
+          "Fixed a failed ontology publication by batching PostgreSQL inserts below the bind parameter limit. This kept the relational store in sync with the Amazon Neptune graph.",
+        ],
+      },
+      {
+        title: "Evaluation and automated tests",
+        points: [
+          "Created 18 DeepEval reference cases to check SQL correctness, answer faithfulness and chart structure after prompt or model changes. Replayed previous conversations to test confidence scores and guardrails.",
+          "Maintained more than 1,800 automated tests in pytest. Per-turn audit records made it possible to compare response time, cache hits and cost across releases.",
+        ],
+      },
+      {
+        title: "Visualizations and access controls",
+        points: [
+          "Built React views for bar, line, stacked bar and pie charts, treemaps, heatmaps and KPI cards. Users can export results to Excel or open the activity panel to inspect SQL, result rows and tool calls.",
+          "Delivered role-based access controls, SSO account linking and an admin console for users, roles and chat workspaces. Managed 12 database migrations with Alembic.",
+        ],
+      },
+      {
+        title: "Production deployments on AWS",
+        points: [
+          "Owned releases from Bitbucket through Jenkins. Packaged the platform in Docker for Amazon ECS with Service Connect and configured systemd to run it on EC2.",
+          "Consolidated environment settings and wrote single-command setup scripts so new deployments could be repeated consistently.",
+        ],
+      },
     ],
   },
   {
-    icon: "thumbs",
-    text: "Earned an official appreciation from the client for going above and beyond in resolving a critical incident during a crucial month-end business closure outside the scope of the project and my usual work hours.",
+    company: "Infosys",
+    role: "Specialist Programmer L2",
+    duration: "Aug 2022 – Aug 2026",
+    summary: "I built Azure lakehouses with PySpark and Spark SQL. I automated Data Factory deployments with Azure DevOps and led a team of five that classified over 2.5 billion product records with more than 90% accuracy.",
+    technologies: ["Azure Databricks", "Microsoft Fabric", "PySpark", "Spark SQL", "Azure DevOps", "Delta Lake", "Terraform"],
+    projects: [
+      {
+        title: "Product classification with Azure OpenAI",
+        points: [
+          "Matched products to business categories by UPC and description keywords. Only records the rules could not resolve went to Azure OpenAI, keeping model usage down.",
+          "Built a Python prompting framework in Databricks, set content filters in Azure OpenAI and used synthetic data to test pipelines without exposing production records.",
+        ],
+      },
+      {
+        title: "Data pipelines and lakehouses",
+        points: [
+          "Built metadata-driven Azure Data Factory and PySpark pipelines that migrated over 20 TB from SAP, Salesforce, SFTP and relational databases to Azure with a 99% success rate. Separated raw, validated and business-ready data in Delta Lake.",
+          "Created reusable Microsoft Fabric notebooks and pipelines for historical and incremental JDBC loads. They moved millions of records daily from on-premises sources into Fabric Lakehouse.",
+          "Improved Delta Lake query performance by 40% with partitioning, liquid clustering and automated OPTIMIZE jobs. Scheduled VACUUM to reclaim storage.",
+        ],
+      },
+      {
+        title: "Governance and data quality",
+        points: [
+          "Centralized access to Delta tables in Unity Catalog. Enforced row-level security across 100M+ records using Azure AD groups and validated business rules during ETL.",
+          "Cataloged data with Microsoft Purview and monitored schema consistency and freshness in curated Delta tables.",
+        ],
+      },
+      {
+        title: "Infrastructure and CI/CD",
+        points: [
+          "Provisioned private Azure environments with Terraform and ARM templates. Cut setup time by 85% to about 20 minutes.",
+          "Used Azure DevOps YAML pipelines to deploy selected Data Factory artifacts and Databricks Declarative Automation Bundles to release notebooks and workflows.",
+          "Integrated SonarQube and the ARM Template Test Toolkit into deployments, cutting manual review effort by 80%. PowerShell and Azure Automation reduced manual reporting work by 95%.",
+        ],
+      },
+      {
+        title: "Analytics and monitoring",
+        points: [
+          "Processed Data Factory logs in Databricks so Power BI could track failures and SLA compliance across 150+ pipelines. Built Databricks AI/BI dashboards for model requests, token usage and cost.",
+          "Triggered Power BI dataset refreshes through REST APIs when pipelines finished, cutting reporting delays from two hours to ten minutes.",
+        ],
+      },
+    ],
   },
   {
-    icon: "check",
-    text: "Received a designated client appreciation for delivering exceptional cross-project support by automating CI/CD deployments and providing expertise in infrastructure automation, ETL best practices, and DevOps excellence.",
+    company: "Capgemini",
+    role: "Senior Analyst Intern",
+    duration: "Feb 2022 – Apr 2022",
+    summary: "I worked in a five-person team on a student attendance system, from the Java application and database through testing and deployment.",
+    technologies: ["Java", "Spring", "PostgreSQL", "Docker", "Kubernetes"],
+    projects: [
+      {
+        title: "Student attendance management",
+        points: [
+          "Developed a Spring application with PostgreSQL and JDBC. Used GitHub for collaboration and version control.",
+          "Wrote JUnit tests covering over 90% of the code and resolved issues identified by SonarQube.",
+          "Containerized the application with Docker and deployed it on Amazon EC2 using Kubernetes.",
+        ],
+      },
+    ],
   },
-  {
-    icon: "star",
-    text: 'Consistently recognized with "Rise Insta" awards for exceptional performance every quarter.',
-  },
-  {
-    icon: "award",
-    text: 'Awarded with the "Business Ninja Award" in recognition of remarkable contributions and outstanding achievements.',
-  },
-  {
-    icon: "shield",
-    text: 'Achieved the "Outstanding" rating twice in year-end performance appraisals, reflecting exceptional contributions.',
-  },
-];
-
-export const highlights = [
-  "Built scheduled Azure Data Factory (ADF) pipelines integrated with ADLS and Azure Databricks (ADB) to migrate terabytes of on-premise data (SAP, SFTP, Salesforce, on-prem DBs) into Unity Catalog with 99% success rate, featuring detailed logging and HTML-based failure alerts.",
-  "Developed generic PySpark jobs in ADB for ingesting and processing both historic and incremental data from flat-files (CSV, Excel, JSON, XML, Parquet) and on-prem DBs via JDBC, orchestrated using REST APIs.",
-  "Led a team of 5 to design a scalable product categorization job in ADB for over 2.5 billion records leveraging external lookup tables, keyword matching, and LLM-based approaches, achieving over 90% accuracy.",
-  "Automated ADB Vacuum and Optimize and achieved 75% improvement in query performance by implementing Partitioning, Z-Ordering, and Liquid Clustering based on the data cardinality.",
-  "Provisioned full-stack Azure environments (ADLS, ADB, ADF, VMs) with private networking via ARM templates and Terraform, cutting setup time by 85%.",
-  "Designed a YAML-based CI/CD pipeline in Azure DevOps to deploy ADF and ADB artifacts (notebooks, jobs, pipelines, etc.), incorporating targeted deployment for improved flexibility and faster release cycles.",
-  "Automated code quality checks by integrating SonarQube and ARMTTK with the CI/CD pipeline, reducing manual review effort by 80%.",
-  "Developed centralized monitoring and analytics solutions using Power BI and Databricks, enabling near real-time visibility into pipeline performance, SLA compliance, and LLM usage metrics across large-scale data platforms.",
-  "Implemented robust data governance and quality frameworks using Unity Catalog, Purview, RLS, and validation rules integrated with ETL, ensuring secure, reliable, and high-quality data for downstream analytics.",
 ];
 
 export const skills = [
   {
-    icon: "code",
-    label: "Languages",
-    technologies: [
-      { name: "Python", core: true },
-      { name: "PySpark", core: true },
-      { name: "PowerShell", core: true },
-      { name: "SQL", core: true },
-      { name: "Java" },
-      { name: "C" },
-      { name: "C++" },
-      { name: "Unix" },
-    ],
+    title: "Data engineering",
+    tools: "Azure Databricks, Microsoft Fabric, Azure Data Factory, Delta Lake, ADLS Gen2, Apache Spark, PySpark, Spark SQL, Azure Logic Apps",
   },
   {
-    icon: "cloud",
-    label: "Cloud Services",
-    technologies: [
-      { name: "Azure Data Factory", core: true },
-      { name: "Azure Databricks", core: true },
-      { name: "Azure Data Lake", core: true },
-      { name: "Purview", core: true },
-      { name: "ARM Templates", core: true },
-      { name: "Terraform", core: true },
-      { name: "Azure DevOps (YAML)", core: true },
-      { name: "Logic App" },
-      { name: "Automation Account" },
-      { name: "AWS (EC2 & S3)" },
-    ],
+    title: "Generative AI",
+    tools: "Azure OpenAI, LangChain, LangGraph, Model Context Protocol (MCP), DeepEval, pgvector",
   },
   {
-    icon: "database",
-    label: "Big Data",
-    technologies: [
-      { name: "Spark", core: true },
-      { name: "Hadoop" },
-      { name: "Scala" },
-      { name: "HDFS" },
-      { name: "Pig" },
-      { name: "Hive" },
-      { name: "Kafka" },
-    ],
+    title: "Languages and backends",
+    tools: "Python, SQL, Scala, Java, PowerShell, SOQL, FastAPI, PostgreSQL, Redis, Denodo, Amazon Neptune, Alembic",
   },
   {
-    icon: "chart",
-    label: "Reporting",
-    technologies: [
-      { name: "Power BI", core: true },
-      { name: "Microsoft Fabric", core: true },
-    ],
+    title: "Cloud infrastructure",
+    tools: "Azure, AWS (EC2, RDS, ECS, S3), Terraform, ARM templates, Docker, Kubernetes, Linux, systemd",
   },
   {
-    icon: "tools",
-    label: "Other Tools",
-    technologies: [
-      { name: "HTML" }, { name: "CSS" }, { name: "JS" }, { name: "Spring" }, { name: "Docker" }, { name: "K8s" }, { name: "SonarQube" }, { name: "Eclipse" }, { name: "Hibernate" }, { name: "Maven" },
-    ],
+    title: "DevOps and testing",
+    tools: "Azure DevOps, Git, Bitbucket, Jenkins, CI/CD, YAML, SonarQube, pytest",
   },
   {
-    icon: "smile",
-    label: "Soft Skills",
-    technologies: [
-      { name: "Problem solving" },
-      { name: "Critical thinking" },
-      { name: "Adaptability" },
-      { name: "Quick learning ability" },
-      { name: "Attention to detail" },
-    ],
-  },
-  {
-    icon: "methodologies",
-    label: "Methodologies & Principles",
-    technologies: [
-      { name: "Agile" },
-      { name: "Scrum" },
-      { name: "CI/CD" },
-      { name: "Data Governance" },
-      { name: "ETL Best Practices" },
-      { name: "DevOps" },
-    ],
+    title: "Governance and BI",
+    tools: "Unity Catalog, Microsoft Purview, row-level security, data profiling, Power BI, DAX, dimensional modeling, Databricks AI/BI, Power Automate",
   },
 ];
-
-export const education = {
-  degree: "Bachelor of Technology in Electronics & Communication Engineering",
-  institution: "Vardhaman College of Engineering, Hyderabad",
-  duration: "2018 - 2022",
-  focus: ["Python", "Java", "Embedded C", "RDBMS", "Real time systems"],
-};
 
 export const certifications = [
   {
@@ -205,119 +197,5 @@ export const certifications = [
     issuer: "Microsoft",
     date: "Issued Jan 2023",
     link: "https://learn.microsoft.com/api/credentials/share/en-us/RamakrishnaKarnati-9798/E573B6137CAF15FE",
-  },
-];
-
-export const experienceData = [
-  {
-    company: "Infosys",
-    logo: "/assets/logos/infosys.png",
-    duration: "Aug 2022 - Present",
-    projects: [
-      {
-        title: "Cloud Infrastructure & DevOps",
-        description: [
-          "Configured end-to-end Azure environments (ADLS, Databricks, Data Factory, VMs, etc.) with private networking using ARM templates and Terraform, reducing setup time by 85%.",
-          "Implemented CI/CD YAML-based pipelines via Azure DevOps to deploy 150+ artifacts selectively (notebooks, pipelines, datasets) in under 5 minutes.",
-          "Automated deployment of Databricks clusters/pools and Microsoft Purview scans using REST APIs and Azure PowerShell via Azure DevOps.",
-          "Developed PowerShell scripts and used Azure Automation Accounts to generate weekly cost and job performance reports, reducing manual work by 95%.",
-          "Managed production deployments, bug fixes, and enhancements during monthly release cycles through automated DevOps pipelines.",
-          "Analyzed weekly Azure cost reports to identify anomalies and provide optimization insights.",
-          "Integrated Azure services (ADF, Databricks) with Azure DevOps for streamlined version control and collaboration.",
-          "Authored comprehensive documentation in Azure Wiki detailing infrastructure configurations, CI/CD workflows, and DevOps security practices.",
-        ],
-        tags: [
-          "ARM Templates",
-          "Azure DevOps",
-          "CI/CD",
-          "YAML Pipelines",
-          "Azure Databricks",
-          "Microsoft Purview",
-          "Azure Automation",
-          "PowerShell",
-        ],
-      },
-      {
-        title: "ETL & Data Engineering",
-        description: [
-          "Built scheduled ADF pipelines integrated with ADLS and Databricks to migrate terabytes of on-premise data (SAP, SFTP, Salesforce, on-prem DBs) to Azure Unity Catalog with 99% success rate.",
-          "Created detailed logging and HTML-based email alerts in ADF to notify stakeholders of failures.",
-          "Developed PySpark jobs to process gigabytes of data daily in various formats (CSV, JSON, XML, PARQUET) with optimal performance.",
-          "Created Logic App workflows to extract SAP data via RFC and orchestrated end-to-end data flow through ADF and Databricks.",
-          "Engineered event-triggered pipelines to auto-load files from ADLS to target tables, handling 20+ files/day with 99% automation.",
-          "Automated Vacuum and Optimize operations in Databricks, improving storage costs and table performance by 30%.",
-          "Improved Databricks cluster performance and cost efficiency using optimization techniques like Partitioning, Z-Ordering, Broadcasting, Caching, and Liquid Clustering.",
-          "Scheduled Databricks jobs using CRON syntax and leveraged job clusters for efficient resource usage.",
-          "Handled production-level CI/CD for Databricks jobs and resolved critical issues including Row-Level Security and concurrency bugs.",
-          "Developed generic Databricks jobs to ingest both historic and incremental data extracted from on-prem Databases using JDBC into Delta Lake.",
-          "Performed a POC in Microsoft Fabric to ingest data into a Lakehouse from multiple sources (ADLS, OneLake, and AWS S3 Bucket).",
-        ],
-        tags: [
-          "Azure Data Factory",
-          "Azure Databricks",
-          "Azure Logic Apps",
-          "PySpark",
-          "Spark SQL",
-          "Delta Lake",
-          "ETL",
-          "Data Migration",
-          "LLM",
-          "OneLake",
-        ],
-      },
-      {
-        title: "Data Transformations using LLM",
-        description: [
-          "Led a team of 5 to design a product categorization job in Databricks for over 2.5 billion records using lookup tables, keyword matching, and LLM-based approaches, achieving over 90% accuracy.",
-          "Engineered a cost-optimized LLM processing strategy by sampling 0.2% of over 2.5 billion records to generalize classification, significantly reducing compute costs while maintaining accuracy.",
-          "Developed a prompting framework in Databricks using Python to optimize LLM performance for data categorization, increasing accuracy by 20%.",
-          "Leveraged Mostly AI SDK to generate synthetic data for testing and validation of data pipelines, preventing use of production data for testing and ensuring data privacy.",
-          "Implemented RAI policies in Azure OpenAI to ensure responsible AI usage and compliance with organizational guidelines with appropriate content filtering.",
-        ],
-        tags: ["Azure OpenAI", "Mostly AI", "Databricks", "RAI Policies", "Prompt Engineering"],
-      },
-      {
-        title: "Reporting & Visualization",
-        description: [
-          "Designed and developed AI/BI dashboards in Databricks to monitor LLM usage metrics, including input/output token consumption, request volume, and cost analysis, enabling real-time visibility into model utilization.",
-          "Designed centralized Power BI dashboard to monitor production ADF pipelines using embedded logs for near real-time visibility.",
-          "Modeled optimized star schema semantic layers by denormalizing complex relational datasets into fact and dimension tables, leveraging DAX measures, relationships, and aggregations to improve report query performance by 30%.",
-          "Leveraged REST APIs to trigger near real-time report refreshes, overcoming Power BI service scheduling limitations and reducing data latency from 2 hours to 10 minutes.",
-          "Evaluated Microsoft Fabric against Azure Data Factory and Databricks for reporting use cases, leading to a successful pilot implementation that enhanced user experience and improved data lineage tracking.",
-          "Collaborated with business teams to define visualization needs, identify KPIs, and streamline reporting logic for dashboards.",
-        ],
-        tags: ["Power BI", "Microsoft Fabric", "AI/BI Dashboards", "REST APIs"],
-      },
-      {
-        title: "Data Governance & Security",
-        description: [
-          "Implemented centralized data governance using Unity Catalog, managing external and managed Delta tables with a unified metastore, enabling fine-grained access control, data lineage tracking, and secure data sharing across environments.",
-          "Utilized Microsoft Purview to classify and catalog datasets from various sources such as Databricks, ADLS, and Fabric, enabling data discovery for downstream consumers.",
-          "Established data quality monitoring frameworks for curated Delta tables, profiling datasets to track schema consistency, data freshness, and usage patterns over time.",
-          "Designed and enforced Row-Level Security (RLS) on 100M+ record datasets using Azure AD group-based access control, ensuring secure and role-based data access for downstream consumers.",
-          "Integrated data validation rules within ETL pipelines to enforce business constraints, detect anomalies, and prevent propagation of invalid data into curated layers.",
-          "Collaborated with security teams to implement RBAC policies in Unity Catalog, ensuring least-privilege access and compliance with organizational security standards.",
-        ],
-        tags: ["Databricks Unity Catalog", "Microsoft Purview", "Row Level Security", "RBAC"],
-      },
-    ],
-  },
-  {
-    company: "Capgemini",
-    logo: "/assets/logos/capgemini.png",
-    duration: "Feb 2022 - Apr 2022",
-    projects: [
-      {
-        title: "Case Study: Student Attendance Management System",
-        description: [
-          "Worked with a team of 5 members to develop a Java-based Spring application for student attendance management using GitHub for version control and seamless collaboration.",
-          "Utilized PostgreSQL as the DBMS and integrated the JDBC API into the application to perform efficient read/write operations on the database.",
-          "Developed JUnit test cases to ensure robust functionality, achieving over 90% test coverage.",
-          "Leveraged the SonarQube tool for code quality validation and resolved 100% of code smells and issues.",
-          "Containerized the entire application using Docker and deployed it on an AWS EC2 instance, leveraging Kubernetes for orchestration and scalability.",
-        ],
-        tags: ["Java", "Microservices", "Maven", "JUnit", "Docker", "Kubernetes", "SonarQube", "AWS (EC2 & S3)"],
-      },
-    ],
   },
 ];

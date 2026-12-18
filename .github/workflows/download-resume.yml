@@ -17,17 +17,10 @@ jobs:
 
       - name: Download PDF from Overleaf
         run: |
-          # Download the PDF from Overleaf
-          # Replace PROJECT_ID with your actual Overleaf project ID
-          curl -L "https://www.overleaf.com/download/project/69de7af1443940c2b90994d2/output/output.pdf" \
-            -o public/Ramakrishna_Karnati_Data_Engineer.pdf
-          
-          # Verify the file was downloaded
-          if [ -f public/Ramakrishna_Karnati_Data_Engineer.pdf ]; then
-            echo "✓ PDF downloaded successfully"
-            ls -lh public/Ramakrishna_Karnati_Data_Engineer.pdf
-          else
-            echo "✗ Failed to download PDF"
+          pdf=public/Ramakrishna_Karnati_Data_and_AI_Engineer.pdf
+          curl --fail --location "https://www.overleaf.com/download/project/69de7af1443940c2b90994d2/output/output.pdf" -o "$pdf"
+          if [ "$(head -c 5 "$pdf")" != "%PDF-" ]; then
+            echo "Overleaf did not return a PDF."
             exit 1
           fi
 
@@ -48,7 +41,7 @@ jobs:
       - name: Check if file changed
         id: check_changes
         run: |
-          if git diff --quiet docs/Ramakrishna_Karnati_Data_Engineer.pdf; then
+          if git diff --quiet -- docs/Ramakrishna_Karnati_Data_and_AI_Engineer.pdf; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT

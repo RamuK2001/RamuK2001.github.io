@@ -1,130 +1,92 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'framer-motion';
-import ThemeToggle from './ThemeToggle';
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
+import { MotionToggle } from "./BackgroundVisuals";
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
+const links = [
+  ["/", "Home"],
+  ["/experience", "Experience"],
+  ["/skills", "Skills"],
+  ["/certifications", "Certifications"],
+  ["/about", "About"],
+];
+
+export function Brand() {
+  return (
+    <a className="brand" href="#/" aria-label="Ramakrishna Karnati home">
+      <svg viewBox="0 0 58 34" width="58" height="34" fill="currentColor" aria-hidden="true">
+        <path d="M1 33V1h14c14 0 16 17 5 21l8 11h-9l-9-15h5c6 0 6-10 0-10H8v25z" />
+        <path fill="var(--accent)" d="M28 1h7v13L46 1h9L41 17l14 16h-9L35 20v13h-7z" />
+      </svg>
+    </a>
+  );
+}
+
+export default function Navbar({ light, onThemeToggle }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("/");
+  const toggle = useRef(null);
+  const nav = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const nextScrolled = window.scrollY > 10;
-      setScrolled((current) => (current === nextScrolled ? current : nextScrolled));
+    if (open) nav.current.querySelector("a").focus({ preventScroll: true });
+  }, [open]);
+
+  useEffect(() => {
+    const sections = [...links, ["/contact"]].map(([id]) => document.getElementById(id));
+    const trackSection = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const current = sections.filter(section => section.getBoundingClientRect().top <= window.innerHeight * 0.28);
+      setActive(atBottom ? "/contact" : current.at(-1)?.id ?? "/");
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
+    trackSection();
+    window.addEventListener("scroll", trackSection, { passive: true });
+    window.addEventListener("resize", trackSection);
+    return () => {
+      window.removeEventListener("scroll", trackSection);
+      window.removeEventListener("resize", trackSection);
+    };
   }, []);
 
-  const navLinks = [
-    { label: 'Home', to: '/' },
-    { label: 'About', to: '/about' },
-    { label: 'Experience', to: '/experience' },
-    { label: 'Certifications', to: '/certifications' },
-    { label: 'Contact', to: '/contact' },
-  ];
-
   return (
-    <nav
-      className={`sticky top-0 z-50 py-4 shadow-md transition-colors duration-300 ${
-        scrolled ? 'bg-white/95 dark:bg-slate-900/95' : 'bg-gradient-to-r from-purple-600 to-blue-600'
-      }`}
-      aria-label="Primary navigation"
+    <header className="site-header"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={event => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+      onClick={event => {
+        if (event.target.closest("a")) setOpen(false);
+      }}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
-        <h1
-          className={`shrink-0 text-lg font-bold tracking-tight sm:text-2xl transition-colors duration-300 ${
-            scrolled ? 'text-slate-900 dark:text-slate-50' : 'text-white'
-          }`}
-        >
-          <Link to="/" onClick={() => setIsOpen(false)}>
-            RAMAKRISHNA KARNATI
-          </Link>
-        </h1>
-
-        <div
-          className={`hidden items-center space-x-4 font-medium lg:flex transition-colors duration-300 ${
-            scrolled ? 'text-slate-700 dark:text-slate-200' : 'text-white'
-          }`}
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className={`rounded-md px-3 py-1 transition-colors duration-200 focus:outline-none focus:ring-2 ${
-                scrolled
-                  ? 'hover:text-purple-600 dark:hover:text-purple-400 focus:ring-purple-500'
-                  : 'hover:bg-white/20 focus:ring-white/70'
-              }`}
-            >
-              {link.label}
-            </Link>
+      <div className="wrap header-inner">
+        <Brand />
+        <nav ref={nav} aria-label="Main" id="navigation" className={open ? "nav is-open" : "nav"}>
+          {links.map(([id, label]) => (
+            <a href={"#" + id} key={id} aria-current={active === id ? "location" : undefined}>
+              {label}
+            </a>
           ))}
-          <ThemeToggle />
+        </nav>
+        <div className="header-actions">
+          <MotionToggle />
+          <ThemeToggle light={light} onToggle={onThemeToggle} />
+          <a className="button contact-link" href="#/contact"
+            aria-current={active === "/contact" ? "location" : undefined}>
+            Let’s talk <ArrowUpRight size={17} />
+          </a>
+          <button className="icon-button menu" type="button" ref={toggle}
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-controls="navigation" aria-expanded={open}
+            onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          className={`focus:outline-none focus:ring-2 lg:hidden transition-colors duration-300 ${
-            scrolled
-              ? 'text-slate-800 dark:text-slate-200 focus:ring-purple-500'
-              : 'text-white focus:ring-white/70'
-          }`}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-        >
-          {isOpen ? (
-            <X className="h-6 w-6" aria-hidden="true" />
-          ) : (
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          )}
-        </button>
       </div>
-
-      {isOpen && (
-        <div
-          id="mobile-navigation"
-          className={`mt-2 space-y-2 border-t pt-2 lg:hidden transition-colors duration-300 ${
-            scrolled ? 'border-gray-200/50 dark:border-gray-700/50' : 'border-white/30'
-          }`}
-        >
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              onClick={() => setIsOpen(false)}
-              className={`mx-4 block rounded-md px-4 py-2 font-medium shadow transition-colors duration-200 focus:outline-none focus:ring-2 ${
-                scrolled
-                  ? 'bg-white/80 text-purple-700 hover:bg-purple-100 focus:ring-purple-500 dark:bg-slate-800/80 dark:text-purple-300 dark:hover:bg-slate-700'
-                  : 'bg-white/10 text-white hover:bg-white/20 focus:ring-white/70'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="px-4 pt-2">
-            <ThemeToggle />
-          </div>
-        </div>
-      )}
-
-      {/* Reading scroll progress bar */}
-      <motion.div
-        className="absolute bottom-0 left-0 right-0 h-[2.5px] origin-left bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400"
-        style={{ scaleX }}
-      />
-    </nav>
+    </header>
   );
 }
