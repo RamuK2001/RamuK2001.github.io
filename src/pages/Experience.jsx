@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { ChevronsDown, ChevronsUp, Minus, Plus } from "lucide-react";
+import { ChevronsDown, ChevronsUp } from "lucide-react";
 import { experienceData } from "../data/portfolio";
+import TypedHeading from "../components/TypedHeading";
 
 const allProjects = experienceData.flatMap(job => job.projects);
 
@@ -17,7 +18,7 @@ export default function Experience() {
   return (
     <section className="wrap section" id="/experience" aria-labelledby="work-heading">
       <div className="heading-row">
-        <h2 id="work-heading" data-reveal>Work experience</h2>
+        <TypedHeading id="work-heading">Work experience</TypedHeading>
         <button type="button" className="text-button" onClick={() => setOpen(expanded ? [] : allProjects)}>
           {expanded ? <>Collapse all <ChevronsUp /></> : <>Expand all <ChevronsDown /></>}
         </button>
@@ -25,14 +26,14 @@ export default function Experience() {
       <div className="timeline">
         {experienceData.map(({ company, duration, role, summary, technologies, projects }, index) => (
           <article className="job" key={company}>
-            <div className="employer" data-reveal>
+            <div className="employer">
               <h3>{company}</h3>
               <p>{duration}</p>
             </div>
             <div className="job-body">
-              <h4 data-reveal>{role}</h4>
-              <p data-reveal>{summary}</p>
-              <ul className="tags" aria-label="Key technologies" data-reveal>
+              <h4>{role}</h4>
+              <p>{summary}</p>
+              <ul className="tags" aria-label="Key technologies">
                 {technologies.map(tool => <li key={tool}>{tool}</li>)}
               </ul>
               {projects.map((project, i) => {
@@ -40,15 +41,17 @@ export default function Experience() {
                 const id = `project-${index}-${i}`;
                 return (
                   <div className="project" key={project.title}>
-                    <h5 data-reveal>
+                    <h5>
                       <button aria-expanded={shown} aria-controls={id} type="button" onClick={() => toggle(project)}>
                         {project.title}
-                        {shown ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
+                        <span className="disclosure" aria-hidden="true" />
                       </button>
                     </h5>
-                    <ul className="project-details" hidden={!shown} id={id} data-reveal-children>
-                      {project.points.map(point => <li key={point}>{point}</li>)}
-                    </ul>
+                    <div className="project-panel" aria-hidden={!shown} id={id}>
+                      <ul className="project-details">
+                        {project.points.map(point => <li key={point}>{point}</li>)}
+                      </ul>
+                    </div>
                   </div>
                 );
               })}

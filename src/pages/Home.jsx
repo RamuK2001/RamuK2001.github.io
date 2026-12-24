@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { certifications, profile } from "../data/portfolio";
 import TechStack from "../components/TechStack";
 import CountUp from "../components/CountUp";
+import TypedHeading from "../components/TypedHeading";
 
 const metrics = [
   [Briefcase, 4, "+", "Years of experience"],
@@ -30,9 +31,9 @@ export default function Home() {
     <section className="home" aria-labelledby="name">
       <div className="hero">
         <div className="wrap hero-inner">
-          <div className="intro" data-reveal-children>
+          <div className="intro">
             <p className="eyebrow">Data &amp; AI Engineer</p>
-            <h1 id="name">Ramakrishna <span>Karnati.</span></h1>
+            <TypedHeading as="h1" id="name" accent="Karnati.">Ramakrishna</TypedHeading>
             <p className="intro-text">
               I build data platforms on <strong>Azure&nbsp;Databricks</strong> and <strong>Microsoft&nbsp;Fabric</strong>,
               and <strong>AI&nbsp;agents</strong> that answer business questions in plain English.

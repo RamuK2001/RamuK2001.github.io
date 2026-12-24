@@ -21,6 +21,8 @@ const coreStack = [
   "Agentic AI", "AWS", "Microsoft Azure", "Azure Databricks", "Microsoft Fabric", "Azure DevOps",
 ];
 
+const desktopOrder = columns.flat().map(({ name }) => name);
+
 const logos = {
   "Agentic AI": BrainCircuit,
   LangGraph: SiLanggraph,
@@ -51,18 +53,19 @@ function Logo({ name }) {
 
 function MobileStack() {
   return (
-    <figure className="tech-stack mobile-stack" data-reveal>
+    <figure className="tech-stack mobile-stack" style={{ "--tool-count": coreStack.length }}>
       <figcaption className="eyebrow">Core stack</figcaption>
       <div className="stack-diagram">
         <svg className="stack-branches" viewBox="0 0 160 400" preserveAspectRatio="none" aria-hidden="true">
           {coreStack.map((name, i) => {
             const y = (i + 0.5) * 400 / coreStack.length;
-            return <DataPath key={name} d={`M12 200 H22 C92 200 58 ${y} 132 ${y} H155`} delay={1.8 * i} />;
+            // Stagger arrivals one second apart, in the same order as the logos.
+            return <DataPath key={name} d={`M12 200 H22 C92 200 58 ${y} 132 ${y} H155`} delay={coreStack.length - 1 - i} />;
           })}
         </svg>
         <ul>
-          {coreStack.map(name => (
-            <li key={name}><Logo name={name} /><strong>{name}</strong></li>
+          {coreStack.map((name, i) => (
+            <li key={name} style={{ "--tool-index": i }}><Logo name={name} /><strong>{name}</strong></li>
           ))}
         </ul>
       </div>
@@ -82,16 +85,16 @@ export default function TechStack() {
   if (isPhone) return <MobileStack />;
 
   return (
-    <figure className="tech-stack">
+    <figure className="tech-stack" style={{ "--tool-count": desktopOrder.length }}>
       <figcaption className="sr-only">Core technologies</figcaption>
       {columns.map(column => (
-        <ul className="stack-column" key={column[0].name} data-reveal-children>
+        <ul className="stack-column" key={column[0].name}>
           {column.map(({ name, tools }) => (
-            <li key={name}>
+            <li key={name} style={{ "--tool-index": desktopOrder.indexOf(name) }}>
               <strong><Logo name={name} />{name}</strong>
               <div className="stack-details">
-                {tools.map(tool => (
-                  <span key={tool}><Logo name={tool} />{tool}</span>
+                {tools.map((tool, j) => (
+                  <span key={tool} style={{ "--echo": `${(j + 1) * 160}ms` }}><Logo name={tool} />{tool}</span>
                 ))}
               </div>
             </li>

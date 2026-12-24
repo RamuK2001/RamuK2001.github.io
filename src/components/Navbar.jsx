@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
-import { MotionToggle } from "./BackgroundVisuals";
+import { MotionToggle } from "./Motion";
 
 const links = [
   ["/", "Home"],

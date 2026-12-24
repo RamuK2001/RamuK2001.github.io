@@ -1,18 +1,20 @@
 import { BarChart3, Cloud, Code2, GraduationCap, Layers, Network, Trophy, Workflow } from "lucide-react";
 import { skills } from "../data/portfolio";
+import TypedHeading from "../components/TypedHeading";
+import { DrawIcon } from "../components/Motion";
 
 const icons = [Layers, Network, Code2, Cloud, Workflow, BarChart3];
 
 export function Skills() {
   return (
     <section className="wrap section" id="/skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading" data-reveal>Technical skills</h2>
-      <div className="skills" data-reveal-children>
+      <TypedHeading id="skills-heading">Technical skills</TypedHeading>
+      <div className="skills">
         {skills.map(({ title, tools }, i) => {
           const Icon = icons[i];
           return (
             <div key={title}>
-              <Icon size={26} aria-hidden="true" />
+              <DrawIcon icon={Icon} size={26} delay={80 * i} />
               <h3>{title}</h3>
               <p>{tools}</p>
             </div>
@@ -26,18 +28,18 @@ export function Skills() {
 export default function About() {
   return (
     <section className="wrap section about" id="/about" aria-labelledby="about-heading">
-      <div data-reveal-children>
-        <h2 id="about-heading">About me</h2>
+      <div>
+        <TypedHeading id="about-heading">About me</TypedHeading>
         <p>I’m Ramakrishna, a Data and AI Engineer based in Hyderabad, India. I started out building software in Java, then spent four years at Infosys working on data pipelines, lakehouses and cloud infrastructure.</p>
         <p>At Tiger Analytics, I work on conversational AI. When someone asks a question about their data, they can see the numbers, explore a chart, and check the exact SQL query that produced the answer.</p>
-        <h3><GraduationCap /> Education</h3>
+        <h3><DrawIcon icon={GraduationCap} /> Education</h3>
         <p><strong>B.Tech in Electronics &amp; Communication Engineering</strong><br />
           Vardhaman College of Engineering, Hyderabad<br />
           Jun 2018 – May 2022
         </p>
       </div>
-      <div className="awards" data-reveal-children>
-        <h3><Trophy /> Awards and recognition</h3>
+      <div className="awards">
+        <h3><DrawIcon icon={Trophy} delay={100} /> Awards and recognition</h3>
         <p>I led the architecture and delivery walkthrough for external auditors that helped Infosys earn the{" "}
           <a href="https://partner.microsoft.com/en-us/partnership/specialization/data-warehouse-migration#tab-4" target="_blank" rel="noreferrer">
             Data Warehouse Migration to Microsoft Azure specialization

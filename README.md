@@ -26,8 +26,9 @@ Vite writes the production site to `docs/`. To publish an update, commit the sou
 - Edit the introduction and metrics in `src/pages/Home.jsx`, and the biography, education and awards in `src/pages/About.jsx`.
 - Replace `public/Ramakrishna_Karnati_Data_and_AI_Engineer.pdf` to update both résumé downloads. The optional manual Overleaf workflow also writes to this path. Check its Overleaf project before using it to replace the local PDF.
 - Edit `columns` for the two desktop columns and `coreStack` for the mobile diagram in `src/components/TechStack.jsx`. Both use the same logo map. The social preview in `public/portfolio-preview.png` is a 1200 × 630 capture of the desktop introduction and stack.
-- The introduction and technology stack fade in once when first seen. The eight career highlights count up independently as they enter the viewport. With reduced motion enabled, visitors see the content and final values immediately.
-- `src/components/BackgroundVisuals.jsx` draws the fixed data pipeline and neural network. The header button pauses these animations and the mobile stack diagram. Visitors who prefer reduced motion get a still view by default.
+- The name and section headings type out once as they enter the viewport. The rest of the text appears immediately. The eight career highlights count up independently. Reduced motion shows complete headings and final values right away.
+- The home page highlights one group of tool icons at a time. On mobile, each logo pulses as its signal arrives. Further down, icons draw once and each badge catches the light as it enters view. The experience timeline follows scroll progress in browsers that support view timelines.
+- `src/components/Motion.jsx` connects the header control and the system’s reduced motion preference. Pausing stops the background and tool animations, finishes headings and counters, and makes navigation and project panels instant. Resuming keeps completed content in place.
 - Fonts and their licenses are in `public/fonts/`. The contact form uses the existing Formspree endpoint in `src/pages/Contact.jsx`.
 
 ## Technology icon credits

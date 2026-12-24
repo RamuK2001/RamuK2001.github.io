@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { Check, Copy, Download, Mail, Phone, Send } from "lucide-react";
+import { Check, Copy, Download, Loader2, Mail, Phone, Send } from "lucide-react";
 import { profile } from "../data/portfolio";
 import { Socials } from "./Home";
+import TypedHeading from "../components/TypedHeading";
+import { DrawIcon } from "../components/Motion";
 
 function ContactLink({ href, value, icon: Icon, label }) {
   const [copied, setCopied] = useState(false);
@@ -21,9 +23,9 @@ function ContactLink({ href, value, icon: Icon, label }) {
   return (
     <div>
       <div className="contact-line">
-        <a href={href}><Icon size={18} /> {value}</a>
+        <a href={href}><DrawIcon icon={Icon} size={18} /> {value}</a>
         <button type="button" className="icon-button" aria-label={"Copy " + label} title={"Copy " + label} onClick={copy}>
-          {copied ? <Check size={17} /> : <Copy size={16} />}
+          {copied ? <Check className="confirmed" size={17} /> : <Copy size={16} />}
         </button>
       </div>
       <span role="status" className={error ? "form-error" : "sr-only"}>
@@ -59,8 +61,8 @@ export default function Contact() {
   return (
     <section className="contact" id="/contact" aria-labelledby="contact-heading">
       <div className="wrap section contact-inner">
-        <div data-reveal-children>
-          <h2 id="contact-heading">Let’s talk</h2>
+        <div>
+          <TypedHeading id="contact-heading">Let’s talk</TypedHeading>
           <p>Have a data or AI engineering role in mind, or a question about my work? Send me a message.</p>
           <ContactLink href={"mailto:" + profile.email} value={profile.email} icon={Mail} label="email" />
           <ContactLink href={"tel:" + profile.phone.replaceAll(" ", "")} value={profile.phone} icon={Phone} label="phone number" />
@@ -74,11 +76,11 @@ export default function Contact() {
           <label>Name<input name="name" autoComplete="name" required disabled={sending} /></label>
           <label>Email<input name="email" type="email" autoComplete="email" required disabled={sending} /></label>
           <label>Message<textarea rows={5} name="message" required disabled={sending} /></label>
-          <button type="submit" className="button primary" disabled={sending}>
-            {sending ? "Sending…" : "Send message"} <Send size={17} />
+          <button type="submit" className="button primary" disabled={sending} aria-busy={sending}>
+            {sending ? <>Sending… <Loader2 size={17} /></> : <>Send message <Send size={17} /></>}
           </button>
           <p role="status" className={status === "error" ? "form-error" : ""}>
-            {status === "sent" && "Thanks, your message has been sent."}
+            {status === "sent" && <><Check className="confirmed" size={17} aria-hidden="true" /> Thanks, your message has been sent.</>}
             {status === "error" && "I couldn’t receive your message. Please try again or email me directly."}
           </p>
         </form>

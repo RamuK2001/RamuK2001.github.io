@@ -1,30 +1,3 @@
-import { useEffect, useState } from "react";
-import { Pause, Play } from "lucide-react";
-
-export function MotionToggle() {
-  const [playing, setPlaying] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const followPreference = () => setPlaying(!preference.matches);
-    preference.addEventListener("change", followPreference);
-    return () => preference.removeEventListener("change", followPreference);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("animate-data", playing);
-    return () => document.documentElement.classList.remove("animate-data");
-  }, [playing]);
-
-  const label = playing ? "Pause background animation" : "Play background animation";
-  return (
-    <button type="button" className="icon-button motion-control" aria-label={label}
-      title={label} onClick={() => setPlaying(current => !current)}>
-      {playing ? <Pause size={16} /> : <Play size={16} />}
-    </button>
-  );
-}
-
 // Keep the tracks still while a short, round stroke moves along each one.
 export function DataPath({ d, delay = 0 }) {
   return (
