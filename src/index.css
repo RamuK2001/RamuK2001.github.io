@@ -107,9 +107,12 @@ svg { flex: none; }
   border-radius: 50%;
 }
 
-.icon-button:hover { background: var(--tint); }
+.icon-button:is(:hover, :focus-visible) { background: var(--tint); }
 .icon-button:focus-visible { outline-offset: -1px; }
 .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -141,7 +144,7 @@ svg { flex: none; }
   background: color-mix(in srgb, var(--panel) 55%, transparent);
 }
 
-.secondary:hover, .contact-link:hover, .contact-link[aria-current] {
+.secondary:is(:hover, :focus-visible), .contact-link:is(:hover, :focus-visible), .contact-link[aria-current] {
   color: var(--accent);
   background: var(--tint);
   border-color: var(--accent);
@@ -184,7 +187,7 @@ svg { flex: none; }
   padding-block: 10px;
 }
 
-.nav a[aria-current], .nav a:hover { color: var(--accent); }
+.nav a[aria-current], .nav a:is(:hover, :focus-visible) { color: var(--accent); }
 .nav a::after {
   content: "";
   position: absolute;
@@ -195,10 +198,15 @@ svg { flex: none; }
   background: var(--accent);
   border-radius: 2px;
   transform: scaleX(0);
-  transition: transform .25s;
+  transform-origin: left;
+  transition: transform .28s var(--ease);
 }
 
 .nav a[aria-current]::after { transform: scaleX(1); }
+.nav a:not([aria-current]):is(:hover, :focus-visible)::after {
+  transform: scaleX(.6);
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+}
 .header-actions { gap: 4px; }
 .theme-toggle { margin-right: 12px; }
 .motion-control { color: var(--body); }
@@ -215,7 +223,7 @@ svg { flex: none; }
 .menu { display: none; }
 
 /* Keep the target still while its icon points along the action. */
-.animate-data :is(.button, .brand, .theme-toggle, .credential, .contact-extra > a, .footer > a) svg {
+.animate-data :is(.button, .brand, .icon-button, .credential, .contact-extra > a, .footer > a, .text-button) svg {
   transition: transform .24s var(--ease);
 }
 .animate-data :is(.hero-actions a, .contact-extra > a):is(:hover, :focus-visible) svg {
@@ -227,7 +235,32 @@ svg { flex: none; }
 .animate-data .footer > a:last-child:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
 .animate-data .theme-toggle:is(:hover, :focus-visible) svg { transform: rotate(25deg); }
 .animate-data .brand:is(:hover, :focus-visible) svg { transform: scale(1.05); }
+.animate-data .icon-button:not(.theme-toggle):is(:hover, :focus-visible) svg:not(.confirmed) { transform: scale(1.14); }
 .animate-data .button:active:not(:disabled) { transform: scale(.98); }
+
+/* A single reflection on entry. Each surface controls the strength. */
+@keyframes glass-pass { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.button::after, .tags li::after, .badge::after, .badge::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 24%, var(--reflection), transparent 76%);
+  transform: translateX(100%);
+}
+.button::after, .tags li::after { z-index: -1; }
+.button { --reflection: var(--tint); }
+.primary { --reflection: rgb(255 255 255 / 36%); }
+.animate-data .button:not(:disabled):focus-visible::after {
+  content: "";
+  animation: glass-pass .65s ease-out;
+}
+@media (hover: hover) {
+  .animate-data .button:not(:disabled):hover::after,
+  .animate-data .tags li:hover::after {
+    content: "";
+    animation: glass-pass .65s ease-out;
+  }
+}
 
 /* Fixed data paths stay near the edges of the reading area. */
 #root { isolation: isolate; }
@@ -365,9 +398,12 @@ h1 {
 
 .tech-stack {
   --stack-space: clamp(1.4em, 4svh, 2.65em);
-  --tool-step: 1.6s;
-  --tool-cycle: calc(var(--tool-count) * var(--tool-step));
-  --tool-shadow: drop-shadow(0 1px 5px rgb(82 220 255 / 55%));
+  --lap: 2.2s;
+  --arrival: 0s;
+  --trace-start: 8px;
+  --trace-tip: #edffff;
+  --tool-light: rgb(42 198 255 / 16%);
+  --pointer-light: rgb(74 216 255 / 18%);
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -375,11 +411,15 @@ h1 {
   gap: var(--stack-space) 8%;
 }
 .stack-column {
+  --pad-x: min(2.1cqi, 15px);
   display: grid;
   grid-row: 1 / -1;
   grid-template-rows: subgrid;
   row-gap: var(--stack-space);
+  margin-left: calc(-1 * var(--pad-x));
 }
+.stack-column:first-of-type { margin-right: calc(-1 * var(--pad-x)); }
+.stack-column li { display: flow-root; }
 .stack-column li + li {
   padding-top: var(--stack-space);
   border-top: 1px solid var(--edge);
@@ -392,21 +432,23 @@ h1 {
   letter-spacing: -.025em;
   margin-bottom: .6em;
 }
-.stack-column :is(img, svg) { flex: none; width: 1.2em; height: 1.2em; object-fit: contain; }
-.stack-column strong :is(img, svg) { width: 1.5em; height: 1.5em; }
+.stack-column [data-tool] { flex: none; width: 1.2em; height: 1.2em; object-fit: contain; }
+.stack-column strong [data-tool] { width: 1.5em; height: 1.5em; }
 .tech-stack [data-tool="Agentic AI"] { color: var(--accent); stroke-width: 1.6; }
 .stack-column [data-tool="FastAPI"] { color: #29c4ac; }
 .tech-stack [data-tool="AWS"] { color: #ffb347; }
 .stack-column [data-tool="PySpark"] { color: #ff842f; }
 .stack-column [data-tool="Terraform"] { color: #ac96ff; }
-.light .tech-stack { --tool-shadow: drop-shadow(0 2px 4px rgb(0 119 193 / 30%)); }
+.light .tech-stack {
+  --trace-tip: #00549c;
+  --tool-light: rgb(30 160 230 / 16%);
+  --pointer-light: rgb(255 255 255 / 85%);
+}
 .light .stack-column [data-tool="FastAPI"] { color: #008779; }
 .light .tech-stack [data-tool="AWS"] { color: #25364a; }
 .light .stack-column [data-tool="Terraform"] { color: #6742c9; }
 
 .stack-details {
-  --tool-shadow: none;
-  --tool-scale: 1;
   display: flex;
   flex-wrap: wrap;
   gap: .4em .8em;
@@ -416,20 +458,87 @@ h1 {
 }
 .stack-details span { display: inline-flex; gap: .4em; align-items: center; }
 
-/* Each logo gets one turn per cycle. Keep the labels and layout stationary. */
-@keyframes tool-pulse {
-  6% {
-    transform: translateY(-10%) scale(var(--tool-scale, 1.12));
-    filter: var(--tool-shadow);
+/* A single light travels around the active group without moving its labels. */
+.tool-row {
+  position: relative;
+  isolation: isolate;
+  border-radius: 13px;
+}
+.stack-column .tool-row {
+  --pad-y: min(calc(var(--stack-space) * .6), 18px);
+  padding: var(--pad-y) var(--pad-x);
+  margin-block: calc(-1 * var(--pad-y));
+}
+.tool-row::before, .tool-row::after, .tool-trace {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.tool-row::before {
+  content: "";
+  opacity: 0;
+  background: linear-gradient(108deg, var(--tool-light), var(--tint) 68%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: opacity .28s;
+}
+.animate-data .tech-stack[data-visible="true"] { --tool-play: running; }
+.animate-data .tool-row[data-active]::before {
+  opacity: 1;
+  transition-delay: var(--arrival);
+}
+.tool-trace {
+  visibility: hidden;
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  overflow: visible;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+}
+.tool-trace rect { width: 100%; height: 100%; rx: 12px; }
+.animate-data .tool-trace {
+  animation: trace-tool var(--lap) linear var(--arrival) infinite var(--tool-play, paused);
+}
+@keyframes trace-tool {
+  from { visibility: visible; stroke-dashoffset: var(--trace-start); }
+  to { visibility: visible; stroke-dashoffset: calc(var(--trace-start) - 100px); }
+}
+.tool-row strong, .stack-details span { transition: color .25s; }
+.tool-row strong [data-tool], .tool-row > [data-tool] {
+  transition: scale .32s var(--ease), filter .32s;
+}
+.animate-data .tool-row[data-active] strong { color: var(--accent); transition-delay: var(--arrival); }
+.animate-data .tool-row[data-active] strong [data-tool],
+.animate-data .tool-row[data-active] > [data-tool] {
+  scale: 1.1;
+  filter: drop-shadow(0 2px 4px var(--tool-light));
+  transition-delay: var(--arrival);
+}
+.animate-data .tool-row[data-active] .stack-details span {
+  color: var(--body);
+  transition-delay: var(--echo);
+}
+.animate-data .tool-row[data-active] .stack-details [data-tool] {
+  animation: tool-echo .55s var(--echo) ease-in-out var(--tool-play, paused);
+}
+@keyframes tool-echo { 40% { transform: translateY(-3px); } }
+@media (hover: hover) {
+  .animate-data .tool-row::after {
+    content: "";
+    inset: 2px;
+    background: radial-gradient(105px 75px at var(--light-at, center), var(--pointer-light), transparent);
+    opacity: 0;
+    transition: opacity .22s;
   }
-  16%, 100% { transform: none; filter: none; }
+  .animate-data .tool-row:hover::after { opacity: 1; }
+  .tool-row:hover::before { opacity: 1; transition-delay: 0s; }
+  .tool-row:hover strong { color: var(--accent); transition-delay: 0s; }
+  .animate-data .tool-row .stack-details span:hover { color: var(--heading); transition-delay: 0s; }
+  .stack-details [data-tool] { transition: scale .24s var(--ease); }
+  .animate-data .stack-details span:hover [data-tool] { scale: 1.18; }
 }
-
-.tech-stack [data-tool] {
-  animation: tool-pulse var(--tool-cycle) ease-in-out infinite paused;
-  animation-delay: calc(.5s + var(--tool-index) * var(--tool-step) + var(--echo, 0s));
-}
-.animate-data .tech-stack [data-tool] { animation-play-state: running; }
 
 .metrics {
   display: grid;
@@ -447,12 +556,13 @@ h1 {
   background: linear-gradient(110deg, var(--panel), color-mix(in srgb, var(--panel) 75%, var(--bg)));
   border: 1px solid var(--edge);
   border-radius: 14px;
-  transition: border-color .22s;
+  transition: border-color .22s, box-shadow .22s;
 }
 
 .metric dt { font-size: clamp(.77rem, .955vw, .92rem); line-height: 1.4; margin-top: 6px; text-wrap: balance; }
 .metric dd {
   color: var(--heading);
+  transition: color .22s;
   font: 700 clamp(1.875rem, 2.5vw, 2.5rem)/1.05 var(--display);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.035em;
@@ -470,7 +580,8 @@ h1 {
   transition: scale .24s var(--ease);
 }
 @media (hover: hover) {
-  .metric:hover { border-color: var(--line); }
+  .metric:hover { border-color: var(--accent); box-shadow: inset 0 0 22px var(--tint); }
+  .metric:hover dd { color: var(--accent); }
   .animate-data .metric:hover svg { scale: 1.12; }
 }
 
@@ -510,8 +621,10 @@ h1 {
 .section > h2, .heading-row { margin-bottom: clamp(34px, 3.6vw, 58px); }
 .heading-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .text-button { display: flex; align-items: center; gap: 7px; color: var(--accent); font-weight: 650; font-size: .92rem; }
-.text-button:hover { color: var(--heading); }
+.text-button:is(:hover, :focus-visible) { color: var(--heading); }
 .text-button svg { width: 17px; }
+.animate-data .text-button:is(:hover, :focus-visible) svg { transform: translateY(3px); }
+.animate-data .text-button:is(:hover, :focus-visible) .lucide-chevrons-up { transform: translateY(-3px); }
 .timeline { margin-left: 7px; }
 .job {
   position: relative;
@@ -571,11 +684,23 @@ h1 {
 .job-body > p { margin: 14px 0 20px; max-width: 74ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
 .tags li {
+  --reflection: color-mix(in srgb, var(--accent) 25%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 4px 10px;
   font-size: .8rem;
   color: color-mix(in srgb, var(--accent) 75%, var(--heading));
   border-radius: 6px;
   background: var(--tint);
+  transition: color .2s, background-color .2s, box-shadow .25s;
+}
+@media (hover: hover) {
+  .tags li:hover {
+    color: var(--heading);
+    background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: inset 0 0 0 1px var(--accent), 0 3px 14px var(--tint);
+  }
 }
 
 .project { border-top: 1px solid var(--edge); }
@@ -590,7 +715,10 @@ h1 {
   font-weight: 700;
   gap: 16px;
   line-height: 1.45;
+  background: linear-gradient(90deg, transparent, var(--tint)) right / 0 100% no-repeat;
+  transition: color .2s, background-size .32s var(--ease);
 }
+.project button:is(:hover, :focus-visible) { color: var(--accent); background-size: 100% 100%; }
 
 .disclosure, .disclosure::after {
   display: block;
@@ -599,7 +727,8 @@ h1 {
   border-radius: 2px;
   background: var(--accent);
 }
-.disclosure { flex: none; margin-inline: 3px; }
+.disclosure { flex: none; margin-inline: 3px; transition: transform .28s var(--ease); }
+.animate-data .project button:is(:hover, :focus-visible) .disclosure { transform: translateX(-9px); }
 .disclosure::after {
   content: "";
   transform: rotate(90deg);
@@ -626,6 +755,14 @@ h1 {
 .skills, .credentials, .about, .contact-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .skills { grid-template-columns: repeat(3, 1fr); gap: 42px 5%; }
 .skills svg, .about svg { color: var(--accent); stroke-width: 1.65; }
+.skills h3, .about h3 { transition: color .24s; }
+.skills svg, .about h3 svg, .contact-line a svg { transition: transform .3s var(--ease); }
+@media (hover: hover) {
+  .skills > div:hover h3, .about h3:hover { color: var(--accent); }
+  .animate-data .skills > div:hover svg, .animate-data .about h3:hover svg {
+    transform: translateY(-2px) scale(1.13);
+  }
+}
 .skills h3 { margin: 14px 0 12px; }
 .skills p { font-size: .955rem; }
 .credentials { gap: 16px; }
@@ -643,17 +780,33 @@ h1 {
   border-color: var(--accent);
   box-shadow: 0 5px 18px var(--tint);
 }
-.badge { position: relative; flex: none; overflow: hidden; border-radius: 10px; }
+.badge {
+  --reflection: rgb(255 255 255 / 65%);
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+}
 .badge[data-badge="play"]::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 65%), transparent 75%);
-  transform: translateX(100%);
-  animation: badge-shine .72s var(--badge-delay) ease-in-out;
+  animation: glass-pass .72s var(--badge-delay) ease-in-out;
 }
 .section:has(h2 .caret) .badge::after { animation-play-state: paused; }
-@keyframes badge-shine { from { transform: translateX(-100%); } }
+/* Use a separate pass for interaction so leaving never restarts the entrance. */
+.animate-data .credential:focus-visible .badge::before {
+  content: "";
+  animation: glass-pass .72s ease-in-out;
+  z-index: 1;
+}
+.credential:focus-visible .badge::after { visibility: hidden; }
+@media (hover: hover) {
+  .animate-data .credential:hover .badge::before {
+    content: "";
+    animation: glass-pass .72s ease-in-out;
+    z-index: 1;
+  }
+  .credential:hover .badge::after { visibility: hidden; }
+}
 .credential img {
   object-fit: contain;
   aspect-ratio: 1;
@@ -693,10 +846,11 @@ h1 {
 .contact-line a { color: var(--heading); }
 .contact-line .icon-button { color: var(--muted); }
 .contact-line svg, .contact-extra > a { color: var(--accent); }
-.contact-line a:hover, .contact-line button:hover { color: var(--accent); }
+.contact-line :is(a, button):is(:hover, :focus-visible) { color: var(--accent); }
+.animate-data .contact-line a:is(:hover, :focus-visible) svg { transform: rotate(-10deg) scale(1.1); }
 .contact-extra { margin-top: 25px; gap: 28px; flex-wrap: wrap; }
 .contact-extra > a { font-size: .9rem; font-weight: 700; }
-.contact-extra > a:hover { color: var(--heading); }
+.contact-extra > a:is(:hover, :focus-visible) { color: var(--heading); }
 form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 form label { color: var(--heading); font-size: .9rem; font-weight: 650; }
 form label:last-of-type, form p, form button { grid-column: 1 / -1; }
@@ -719,6 +873,9 @@ form :is(input, textarea):focus {
   outline-offset: 1px;
   border-color: var(--accent);
   box-shadow: 0 0 0 6px var(--tint);
+}
+@media (hover: hover) {
+  form :is(input, textarea):enabled:hover:not(:focus) { border-color: var(--accent); }
 }
 form button { justify-self: start; }
 form button:disabled { cursor: progress; opacity: .75; }
@@ -898,7 +1055,9 @@ form p { color: var(--accent); font-size: .9rem; }
   .hero-actions .button { padding-inline: 16px; font-size: .875rem; }
   .mobile-stack {
     --branch: 24%;
-    --tool-step: 1s;
+    --arrival: .38s;
+    --lap: 1.55s;
+    --trace-start: 4px;
     display: block;
     grid-row: 4;
     margin-top: 28px;
@@ -927,9 +1086,27 @@ form p { color: var(--accent); font-size: .9rem; }
     box-shadow: 0 0 0 5px var(--tint);
     z-index: 1;
   }
-  .stack-branches .signal { animation-duration: var(--tool-cycle); opacity: .77; }
+  .stack-branches .signal { display: none; }
+  .animate-data .stack-branches [data-active] .signal {
+    display: block;
+    stroke-dasharray: 15 120;
+    stroke-width: 4;
+    animation: send-data var(--arrival) ease-in-out forwards var(--tool-play, paused);
+  }
+  .animate-data .stack-branches [data-active] .track { opacity: .65; }
   .stack-diagram ul { margin-left: var(--branch); display: grid; grid-auto-rows: 1fr; }
-  .stack-diagram li { display: flex; align-items: center; min-height: 38px; gap: 14px; }
+  .stack-diagram li {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    gap: 14px;
+    padding-inline: 9px;
+    margin-left: -9px;
+    border-radius: 9px;
+  }
+  .stack-diagram li::before { inset-block: 1px; }
+  .stack-diagram .tool-trace { padding-block: 2px; }
+  .stack-diagram .tool-trace rect { rx: 8px; }
   .stack-diagram strong { font: 650 1rem/1.3 var(--display); letter-spacing: -.025em; }
   .stack-diagram [data-tool] { flex: none; width: 26px; height: 26px; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
