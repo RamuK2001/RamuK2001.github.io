@@ -32,10 +32,11 @@ Vite writes the production site to `docs/`. To publish an update, commit the sou
 - `src/components/Motion.jsx` connects the header control and the system’s reduced motion preference. Pausing stops the background and tool animations, finishes headings and counters, and makes navigation and project panels instant. Resuming keeps completed content in place.
 - Fonts and their licenses are in `public/fonts/`. The contact form uses the existing Formspree endpoint in `src/pages/Contact.jsx`.
 
-## Technology icon credits
+## Logo and icon credits
 
 The site serves its images from `public/assets/logos/` and bundles the remaining icons with the app.
 
+- The employer logos come from [Tiger Analytics](https://www.tigeranalytics.com/wp-content/uploads/2023/09/favicon-Tiger-Analytics_-300x300.png), [Infosys via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Infosys_logo.svg) and [Capgemini](https://www.capgemini.com/wp-content/themes/capgemini2025/resources/assets/images/capgemini-mobile-logo-blue.svg).
 - Microsoft provides the [Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) and [Fabric icons](https://learn.microsoft.com/en-us/fabric/fundamentals/icons).
 - The Azure mark comes from [Devicon](https://github.com/devicons/devicon) under its [license](public/assets/logos/devicon-LICENSE.txt).
 - The Amazon EC2, RDS and ECS icons and the PostgreSQL and Redis logos come from the [SVG Logos collection](https://github.com/gilbarbara/logos).

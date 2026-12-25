@@ -24,11 +24,14 @@ export default function Experience() {
         </button>
       </div>
       <div className="timeline">
-        {experienceData.map(({ company, duration, role, summary, technologies, projects }, index) => (
+        {experienceData.map(({ company, logo, duration, role, summary, technologies, projects }, index) => (
           <article className="job" key={company}>
             <div className="employer">
-              <h3>{company}</h3>
-              <p>{duration}</p>
+              <img className="employer-logo" src={logo} alt="" width="56" height="56" loading="lazy" />
+              <div>
+                <h3>{company}</h3>
+                <p>{duration}</p>
+              </div>
             </div>
             <div className="job-body">
               <h4>{role}</h4>

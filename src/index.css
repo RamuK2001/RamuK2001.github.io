@@ -677,7 +677,23 @@ h1 {
   box-shadow: 0 0 0 6px var(--tint), 0 0 20px var(--accent);
 }
 
-.employer { position: sticky; top: calc(var(--header-height) + 32px); }
+.employer {
+  position: sticky;
+  top: calc(var(--header-height) + 32px);
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.1vw, 16px);
+}
+.employer-logo {
+  flex: none;
+  width: clamp(50px, 4.2vw, 60px);
+  aspect-ratio: 1;
+  padding: 5px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 0 0 1px var(--edge);
+}
 .employer h3, .job h4 { font-size: clamp(1.45rem, 1.98vw, 1.9rem); }
 .employer h3 { color: var(--accent); }
 .employer p { margin-top: 9px; color: var(--muted); font: 500 .855rem/1.6 var(--mono); }
@@ -922,7 +938,9 @@ form p { color: var(--accent); font-size: .9rem; }
   .hero-actions .button { padding-inline: 14px; }
   .byline { margin-top: 20px; }
   .contact-link { min-height: 39px; padding-inline: 13px; }
-  .job { grid-template-columns: 30% 1fr; }
+  .job { grid-template-columns: max(32%, 14.5rem) 1fr; }
+  .employer { gap: 10px; }
+  .employer-logo { width: 44px; border-radius: 10px; }
   .employer p { font-size: .765rem; }
   .skills { grid-template-columns: 1fr 1fr; }
   .about, .contact-inner { gap: 5%; }
@@ -955,7 +973,6 @@ form p { color: var(--accent); font-size: .9rem; }
   .header-actions { margin-right: -8px; }
   .hero-actions .button { padding-inline: 11px; font-size: .83rem; }
   .employer h3, .job h4 { font-size: 1.32rem; }
-  .job { grid-template-columns: 32% 1fr; }
   .credential img { width: 42px; }
   .credential { padding: 14px; }
 }
@@ -1115,7 +1132,8 @@ form p { color: var(--accent); font-size: .9rem; }
   h2 { font-size: clamp(1.62rem, 6.9vw, 2.2rem); }
   .text-button { font-size: .8rem; gap: 4px; }
   .job { display: block; padding: 0 0 46px 22px; }
-  .employer { position: static; padding-bottom: 16px; }
+  .employer { position: static; padding-bottom: 16px; gap: 12px; }
+  .employer-logo { width: 50px; }
   .employer h3 { font-size: 1.45rem; }
   .employer p { margin-top: 6px; }
   .job-body > p { font-size: .955rem; margin-top: 10px; }

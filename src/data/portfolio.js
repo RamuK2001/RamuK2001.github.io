@@ -11,6 +11,7 @@ export const profile = {
 export const experienceData = [
   {
     company: "Tiger Analytics",
+    logo: "/assets/logos/tiger-analytics.webp",
     role: "Data and AI Engineer",
     duration: "Aug 2026 – Present",
     summary: "I built and deployed an AI agent that uses the Model Context Protocol (MCP) to query business data. Users can ask questions in plain English and inspect the SQL behind each answer. Caching repeated lookups cut the median wait for a follow-up from 65 to 31 seconds.",
@@ -65,6 +66,7 @@ export const experienceData = [
   },
   {
     company: "Infosys",
+    logo: "/assets/logos/infosys-wordmark.svg",
     role: "Specialist Programmer L2",
     duration: "Aug 2022 – Aug 2026",
     summary: "I built Azure lakehouses with PySpark and Spark SQL. I automated Data Factory deployments with Azure DevOps and led a team of five that classified over 2.5 billion product records with more than 90% accuracy.",
@@ -111,6 +113,7 @@ export const experienceData = [
   },
   {
     company: "Capgemini",
+    logo: "/assets/logos/capgemini-spade.svg",
     role: "Senior Analyst Intern",
     duration: "Feb 2022 – Apr 2022",
     summary: "I worked in a five-person team on a student attendance system, from the Java application and database through testing and deployment.",
